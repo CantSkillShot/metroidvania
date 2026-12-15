@@ -13,7 +13,7 @@ config_version=5
 config/name="Metroidvania"
 run/main_scene="uid://b270y60t5afyc"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://b3adet6wtagi6"
 
 [display]
 
