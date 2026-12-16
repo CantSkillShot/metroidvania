@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dd0te187ig2kn"]
 
 [ext_resource type="Script" uid="uid://6j5lmw7of720" path="res://Player/Scripts/player.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://dn1nneoiardu8" path="res://Player/States/idle.gd" id="2_4ntmi"]
+[ext_resource type="Script" uid="uid://cmvwiuqtxcuho" path="res://Player/States/run.gd" id="3_btcbx"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hvfyp"]
 size = Vector2(18, 48)
@@ -19,3 +21,11 @@ texture = SubResource("PlaceholderTexture2D_hvfyp")
 position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_hvfyp")
 debug_color = Color(0, 0.6, 0.69803923, 0.24313726)
+
+[node name="States" type="Node" parent="." unique_id=1051148804]
+
+[node name="Idle" type="Node" parent="States" unique_id=133717001]
+script = ExtResource("2_4ntmi")
+
+[node name="Run" type="Node" parent="States" unique_id=1422142277]
+script = ExtResource("3_btcbx")
