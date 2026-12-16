@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://6j5lmw7of720" path="res://Player/Scripts/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://dn1nneoiardu8" path="res://Player/States/idle.gd" id="2_4ntmi"]
 [ext_resource type="Script" uid="uid://cmvwiuqtxcuho" path="res://Player/States/run.gd" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://dmkcih5rvpslu" path="res://Player/States/jump.gd" id="4_k53q1"]
+[ext_resource type="Script" uid="uid://bvtxk83e7xjno" path="res://Player/States/fall.gd" id="5_fhl08"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hvfyp"]
 size = Vector2(18, 48)
@@ -22,6 +24,14 @@ script = ExtResource("2_4ntmi")
 [node name="Run" type="Node" parent="States" unique_id=1422142277]
 unique_name_in_owner = true
 script = ExtResource("3_btcbx")
+
+[node name="Jump" type="Node" parent="States" unique_id=1562629952]
+unique_name_in_owner = true
+script = ExtResource("4_k53q1")
+
+[node name="Fall" type="Node" parent="States" unique_id=2106042800]
+unique_name_in_owner = true
+script = ExtResource("5_fhl08")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=603819189]
 position = Vector2(0, -24)
