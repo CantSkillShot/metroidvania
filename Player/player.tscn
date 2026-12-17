@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cmvwiuqtxcuho" path="res://Player/States/run.gd" id="3_btcbx"]
 [ext_resource type="Script" uid="uid://dmkcih5rvpslu" path="res://Player/States/jump.gd" id="4_k53q1"]
 [ext_resource type="Script" uid="uid://bvtxk83e7xjno" path="res://Player/States/fall.gd" id="5_fhl08"]
+[ext_resource type="Script" uid="uid://cbquy4r0dggxm" path="res://Player/States/crouch.gd" id="6_fhl08"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hvfyp"]
 size = Vector2(18, 48)
@@ -12,7 +13,12 @@ size = Vector2(18, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hvfyp"]
 size = Vector2(16, 46)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhl08"]
+size = Vector2(16, 30)
+
 [node name="Player" type="CharacterBody2D" unique_id=1981120737]
+collision_layer = 0
+collision_mask = 3
 script = ExtResource("1_l8h54")
 
 [node name="States" type="Node" parent="." unique_id=1051148804]
@@ -33,13 +39,23 @@ script = ExtResource("4_k53q1")
 unique_name_in_owner = true
 script = ExtResource("5_fhl08")
 
+[node name="Crouch" type="Node" parent="States" unique_id=2087707208]
+unique_name_in_owner = true
+script = ExtResource("6_fhl08")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=603819189]
 position = Vector2(0, -24)
 texture = SubResource("PlaceholderTexture2D_hvfyp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1566896074]
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1566896074]
 position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_hvfyp")
+debug_color = Color(0, 0.6, 0.69803923, 0.24313726)
+
+[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=696291194]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_fhl08")
+disabled = true
 debug_color = Color(0, 0.6, 0.69803923, 0.24313726)
 
 [node name="Label" type="Label" parent="." unique_id=483133375]
@@ -50,3 +66,7 @@ offset_bottom = -52.0
 theme_override_font_sizes/font_size = 12
 text = "label"
 horizontal_alignment = 1
+
+[node name="OneWayPlatformRaycast" type="RayCast2D" parent="." unique_id=1599747305]
+target_position = Vector2(0, 4)
+collision_mask = 2
